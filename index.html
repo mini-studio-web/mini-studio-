@@ -1,1 +1,1300 @@
 
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+<title>Mini Studio — Создание сайтов</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #080d19;
+  color: #fff;
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(12, 20, 36, 0.96);
+  border-bottom: 1px solid #26334b;
+  backdrop-filter: blur(12px);
+}
+
+.navbar {
+  max-width: 1150px;
+  margin: auto;
+  padding: 18px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #38bdf8;
+}
+
+.logo span {
+  color: white;
+}
+
+nav {
+  display: flex;
+  gap: 25px;
+}
+
+nav a {
+  color: #cbd5e1;
+  font-size: 14px;
+  transition: .3s;
+}
+
+nav a:hover {
+  color: #38bdf8;
+}
+
+.menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 27px;
+  cursor: pointer;
+}
+
+.container {
+  max-width: 1150px;
+  margin: auto;
+  padding: 0 22px;
+}
+
+.hero {
+  min-height: 620px;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 30%, #12345a 0%, transparent 65%);
+}
+
+.hero-content {
+  max-width: 780px;
+  margin: auto;
+  padding: 90px 20px;
+}
+
+.tag {
+  display: inline-block;
+  color: #38bdf8;
+  border: 1px solid #245477;
+  background: #10243b;
+  border-radius: 30px;
+  padding: 7px 17px;
+  margin-bottom: 25px;
+  font-size: 13px;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 7vw, 65px);
+  line-height: 1.15;
+  margin-bottom: 22px;
+}
+
+.blue {
+  color: #38bdf8;
+}
+
+.hero p {
+  color: #aab8ca;
+  font-size: 17px;
+  margin-bottom: 32px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 13px 25px;
+  border-radius: 9px;
+  background: #38bdf8;
+  color: #07111f;
+  font-weight: bold;
+  border: 0;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.btn:hover {
+  background: #7dd3fc;
+  transform: translateY(-3px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: #38bdf8;
+  border: 1px solid #38bdf8;
+  margin-left: 10px;
+}
+
+.btn-outline:hover {
+  background: #38bdf8;
+  color: #07111f;
+}
+
+section {
+  padding: 90px 0;
+  scroll-margin-top: 70px;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-title h2 {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.section-title p {
+  color: #94a3b8;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 22px;
+}
+
+.card {
+  background: #121e32;
+  border: 1px solid #263750;
+  border-radius: 15px;
+  padding: 28px;
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-7px);
+  border-color: #38bdf8;
+}
+
+.card-icon {
+  font-size: 35px;
+  margin-bottom: 15px;
+}
+
+.card h3 {
+  color: #38bdf8;
+  margin-bottom: 12px;
+  font-size: 21px;
+}
+
+.card p {
+  color: #aab8ca;
+  font-size: 14px;
+}
+
+#work {
+  background: #0c1424;
+}
+
+.project {
+  overflow: hidden;
+  padding: 0;
+}
+
+.project img {
+  display: block;
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+}
+
+.project-info {
+  padding: 23px;
+}
+
+.project-info .btn {
+  margin-top: 18px;
+}
+
+.about-box {
+  max-width: 800px;
+  margin: auto;
+  text-align: center;
+  background: #121e32;
+  border: 1px solid #263750;
+  border-radius: 18px;
+  padding: 40px;
+}
+
+.about-box p {
+  color: #aab8ca;
+  margin-top: 15px;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 18px;
+  margin-top: 30px;
+}
+
+.feature {
+  background: #182942;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.feature strong {
+  display: block;
+  color: #38bdf8;
+  font-size: 19px;
+}
+
+.feature span {
+  color: #aab8ca;
+  font-size: 13px;
+}
+
+.contact-box {
+  max-width: 650px;
+  margin: auto;
+  text-align: center;
+  background: #121e32;
+  border: 1px solid #263750;
+  border-radius: 18px;
+  padding: 40px 25px;
+}
+
+.contact-box p {
+  color: #aab8ca;
+  margin: 15px 0 25px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  background: #0c1424;
+  border-top: 1px solid #263750;
+  color: #8293aa;
+  font-size: 13px;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(0,0,0,.8);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal.active {
+  display: flex;
+}
+
+.modal-content {
+  background: #17243a;
+  border: 1px solid #38bdf8;
+  border-radius: 16px;
+  padding: 30px;
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+}
+
+.modal-content p {
+  color: #aab8ca;
+  margin: 15px 0;
+}
+
+.close {
+  background: transparent;
+  border: 0;
+  color: white;
+  font-size: 25px;
+  float: right;
+  cursor: pointer;
+}
+
+/* ===== PREMIUM ORDER FORM ===== */
+
+#contact {
+  padding: 90px 22px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 20%, #12345a 0%, transparent 65%),
+    #080d19;
+}
+
+#contact h2 {
+  font-size: 36px;
+  margin-bottom: 12px;
+}
+
+#contact > p {
+  color: #aab8ca;
+  margin-bottom: 35px;
+}
+
+#contact form {
+  max-width: 580px;
+  margin: auto;
+  padding: 35px;
+  background: rgba(18, 30, 50, 0.95);
+  border: 1px solid #263750;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.3);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: left;
+}
+
+#contact input,
+#contact select,
+#contact textarea {
+  width: 100%;
+  padding: 16px;
+  border-radius: 10px;
+  border: 1px solid #344760;
+  background: #0c1729;
+  color: white;
+  font-size: 15px;
+  font-family: Arial, sans-serif;
+  outline: none;
+  transition: .3s;
+}
+
+#contact input:focus,
+#contact select:focus,
+#contact textarea:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56,189,248,.12);
+}
+
+#contact input::placeholder,
+#contact textarea::placeholder {
+  color: #8293aa;
+}
+
+#contact select {
+  color: #cbd5e1;
+}
+
+#contact select option {
+  background: #121e32;
+}
+
+#contact textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+#contact button {
+  padding: 16px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg,#38bdf8,#2563eb);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .3s;
+}
+
+#contact button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(56,189,248,.25);
+}
+
+@media(max-width: 500px) {
+  #contact form {
+    padding: 22px;
+  }
+
+  #contact h2 {
+    font-size: 29px;
+  }
+}
+
+@media(max-width: 700px) {
+  .menu-btn {
+    display: block;
+  }
+
+  nav {
+    display: none;
+    position: absolute;
+    top: 65px;
+    left: 0;
+    right: 0;
+    background: #101b2e;
+    padding: 20px;
+    flex-direction: column;
+    text-align: center;
+    gap: 20px;
+    border-bottom: 1px solid #263750;
+  }
+
+  nav.open {
+    display: flex;
+  }
+
+  .hero {
+    min-height: 520px;
+  }
+
+  section {
+    padding: 65px 0;
+  }
+
+  .section-title h2 {
+    font-size: 29px;
+  }
+
+  .btn-outline {
+    margin: 12px 0 0;
+  }
+
+  .about-box {
+    padding: 25px;
+  }
+}
+
+/* FUTURISTIC ABOUT SECTION */
+
+.futuristic-box {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 90% 10%, rgba(56,189,248,.18), transparent 40%),
+    linear-gradient(135deg, #121e32, #0b172b);
+  border: 1px solid rgba(56,189,248,.4);
+  box-shadow: 0 0 35px rgba(56,189,248,.08);
+}
+
+.futuristic-box h2 {
+  position: relative;
+  font-size: clamp(25px, 5vw, 38px);
+  margin-top: 15px;
+}
+
+.futuristic-box p {
+  position: relative;
+  max-width: 650px;
+  margin: 20px auto 0;
+}
+
+.futuristic-box .features {
+  position: relative;
+}
+
+.futuristic-box .feature,
+.futuristic-card {
+  background: rgba(56,189,248,.06);
+  border: 1px solid rgba(56,189,248,.18);
+  transition: .3s ease;
+}
+
+.futuristic-box .feature:hover,
+.futuristic-card:hover {
+  border-color: #38bdf8;
+  box-shadow: 0 0 22px rgba(56,189,248,.16);
+  transform: translateY(-5px);
+}
+
+.about-glow {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  right: -100px;
+  top: -100px;
+  background: #38bdf8;
+  filter: blur(100px);
+  opacity: .16;
+  pointer-events: none;
+}
+
+.futuristic-card {
+  border-radius: 15px;
+}
+
+.futuristic-card h3 {
+  color: #38bdf8;
+}
+
+/* FUTURISTIC HERO */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(14,116,190,.25), transparent 60%),
+    radial-gradient(circle at 80% 80%, rgba(56,189,248,.10), transparent 35%),
+    #080d19;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  background: #0284c7;
+  filter: blur(130px);
+  opacity: .16;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.hero h1 {
+  letter-spacing: -2px;
+  text-shadow: 0 0 35px rgba(56,189,248,.13);
+}
+
+.hero .blue {
+  text-shadow: 0 0 25px rgba(56,189,248,.4);
+}
+
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero-buttons .btn-outline {
+  margin-left: 0;
+}
+
+.hero-label {
+  margin-top: 40px;
+  color: #64748b;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+.hero-label span {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: #38bdf8;
+  border-radius: 50%;
+  margin-right: 9px;
+  box-shadow: 0 0 12px #38bdf8;
+}
+
+@media(max-width: 500px) {
+  .hero h1 {
+    letter-spacing: -1px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+  }
+
+  .hero-buttons .btn {
+    margin: 0;
+  }
+}
+/* FUTURISTIC SERVICES */
+
+#services .card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, #14243c, #0c1729);
+  border: 1px solid rgba(56,189,248,.2);
+  transition: .35s ease;
+}
+
+#services .card:hover {
+  transform: translateY(-9px);
+  border-color: #38bdf8;
+  box-shadow: 0 12px 35px rgba(56,189,248,.15);
+}
+
+#services .card-icon {
+  display: inline-block;
+  transition: .35s ease;
+}
+
+#services .card:hover .card-icon {
+  transform: scale(1.2);
+}
+
+#services .card h3 {
+  letter-spacing: .3px;
+}
+
+#services .card p {
+  line-height: 1.8;
+}
+
+/* FUTURISTIC PORTFOLIO */
+
+#work .project {
+  background: linear-gradient(145deg, #14243c, #0b1527);
+  border: 1px solid rgba(56,189,248,.22);
+  border-radius: 17px;
+  transition: .35s ease;
+}
+
+#work .project:hover {
+  transform: translateY(-9px);
+  border-color: #38bdf8;
+  box-shadow: 0 15px 40px rgba(56,189,248,.16);
+}
+
+#work .project img {
+  transition: transform .5s ease;
+}
+
+#work .project:hover img {
+  transform: scale(1.06);
+}
+
+#work .project-info h3 {
+  color: #38bdf8;
+}
+
+#work .project-info p {
+  line-height: 1.8;
+}
+
+/* FUTURISTIC CONTACT FORM */
+
+#contact form {
+  position: relative;
+  background: linear-gradient(145deg, #14243c, #0b1527);
+  border: 1px solid rgba(56,189,248,.35);
+  box-shadow: 0 0 40px rgba(56,189,248,.08);
+  transition: .3s ease;
+}
+
+#contact form:focus-within {
+  border-color: #38bdf8;
+  box-shadow: 0 0 35px rgba(56,189,248,.15);
+}
+
+#contact input,
+#contact select,
+#contact textarea {
+  border: 1px solid #29415e;
+  transition: .3s ease;
+}
+
+#contact input:hover,
+#contact select:hover,
+#contact textarea:hover {
+  border-color: #38bdf8;
+}
+
+#contact button {
+  position: relative;
+  overflow: hidden;
+  letter-spacing: .5px;
+  box-shadow: 0 5px 20px rgba(37,99,235,.2);
+}
+
+#contact button:hover {
+  box-shadow: 0 8px 30px rgba(56,189,248,.3);
+}
+
+#contact button:active {
+  transform: scale(.98);
+}
+.price-preview {
+  padding: 18px;
+  background: rgba(56,189,248,.08);
+  border: 1px solid rgba(56,189,248,.35);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.price-preview span {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.price-preview strong {
+  color: #38bdf8;
+  font-size: 25px;
+}
+
+/* SCROLL REVEAL ANIMATIONS */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* FAQ SECTION */
+
+#faq {
+  background: #0c1424;
+}
+
+.faq-list {
+  max-width: 800px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.faq-item {
+  background: linear-gradient(145deg, #14243c, #0b1527);
+  border: 1px solid #263750;
+  border-radius: 13px;
+  overflow: hidden;
+  transition: .3s ease;
+}
+
+.faq-item:hover {
+  border-color: #38bdf8;
+}
+
+.faq-question {
+  width: 100%;
+  padding: 21px;
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+.faq-question span {
+  color: #38bdf8;
+  font-size: 24px;
+  transition: transform .3s;
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .35s ease;
+}
+
+.faq-answer p {
+  color: #aab8ca;
+  padding: 0 21px 21px;
+  line-height: 1.8;
+}
+
+.faq-item.active .faq-question span {
+  transform: rotate(45deg);
+}
+
+@media(max-width: 500px) {
+  .faq-question {
+    font-size: 14px;
+    padding: 18px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="navbar">
+    <a href="#home" class="logo">Mini <span>Studio.</span></a>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <nav id="nav">
+      <a href="#home" onclick="closeMenu()">Главная</a>
+      <a href="#services" onclick="closeMenu()">Услуги</a>
+      <a href="#work" onclick="closeMenu()">Наши работы</a>
+      <a href="#about" onclick="closeMenu()">О нас</a>
+      <a href="#contact" onclick="closeMenu()">Контакты</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+
+    <span class="tag">✦ FUTURE OF WEB DESIGN</span>
+
+    <h1>
+      Создаём сайты<br>
+      <span class="blue">без границ.</span>
+    </h1>
+
+    <p>
+      Современный дизайн. Продуманные решения.
+      Цифровые проекты, которые помогают
+      воплощать идеи в реальность.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="#work" class="btn">Наши проекты ↗</a>
+      <a href="#contact" class="btn btn-outline">
+        Заказать сайт
+      </a>
+    </div>
+
+    <div class="hero-label">
+      <span></span>
+      DIGITAL EXPERIENCE BY MINI STUDIO
+    </div>
+
+  </div>
+</section>
+
+<section id="services">
+  <div class="container">
+    <div class="section-title">
+      <h2>Наши <span class="blue">услуги</span></h2>
+      <p>Помогаем воплощать идеи в интернете</p>
+    </div>
+
+    <div class="cards">
+
+      <div class="card">
+        <div class="card-icon">🌐</div>
+        <h3>Лендинги</h3>
+        <p>Одностраничные сайты для презентации товаров, услуг и проектов.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🛒</div>
+        <h3>Интернет-магазины</h3>
+        <p>Стильные страницы товаров и удобный каталог продукции.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">💼</div>
+        <h3>Бизнес-сайты</h3>
+        <p>Сайты для компаний, предпринимателей и небольших организаций.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🎨</div>
+        <h3>Дизайн</h3>
+        <p>Современное оформление и удобная структура веб-страниц.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="container">
+
+    <div class="section-title">
+      <h2>Наши <span class="blue">работы</span></h2>
+      <p>Примеры дизайна и будущих проектов</p>
+    </div>
+
+    <div class="cards">
+
+      <div class="card project">
+        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800"
+             alt="Интернет-магазин">
+        <div class="project-info">
+          <h3>Интернет-магазин</h3>
+          <p>Демонстрационный дизайн магазина с каталогом товаров.</p>
+          <button class="btn" onclick="window.location.href='shop.html'">
+            Посмотреть сайт
+          </button>
+        </div>
+      </div>
+
+      <div class="card project">
+        <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=800"
+             alt="Бизнес-сайт">
+        <div class="project-info">
+          <h3>Бизнес-сайт</h3>
+          <p>Стильный сайт для современной компании.</p>
+          <button class="btn" onclick="window.location.href='business.html'">
+  Посмотреть сайт
+</button>
+        </div>
+      </div>
+
+      <div class="card project">
+        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800"
+             alt="Сайт проекта">
+        <div class="project-info">
+          <h3>Сайт проекта</h3>
+          <p>Простая и понятная презентация проекта в интернете.</p>
+          <button class="btn" onclick="window.location.href='portfolio.html'">
+Посмотреть сайт
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+
+    <div class="section-title">
+      <span class="tag">WHO WE ARE</span>
+      <h2>О <span class="blue">Mini Studio</span></h2>
+      <p>Создаём цифровые решения для современных идей</p>
+    </div>
+
+    <div class="about-box futuristic-box">
+
+      <div class="about-glow"></div>
+
+      <span class="tag">FUTURE STARTS HERE</span>
+
+      <h2>
+        Мы создаём не просто сайты.<br>
+        <span class="blue">Мы создаём возможности.</span>
+      </h2>
+
+      <p>
+        Mini Studio — развивающийся веб-проект,
+        посвящённый созданию современных,
+        стильных и удобных сайтов.
+        Мы превращаем идеи в цифровые проекты,
+        уделяя внимание дизайну, функциональности
+        и удобству использования.
+      </p>
+
+      <div class="features">
+
+        <div class="feature">
+          <strong>01 / DESIGN</strong>
+          <span>Современный и уникальный дизайн</span>
+        </div>
+
+        <div class="feature">
+          <strong>02 / TECHNOLOGY</strong>
+          <span>HTML, CSS и JavaScript</span>
+        </div>
+
+        <div class="feature">
+          <strong>03 / RESPONSIVE</strong>
+          <span>Адаптация под разные устройства</span>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="section-title" style="margin-top:65px;">
+      <h2>Наш <span class="blue">процесс</span></h2>
+      <p>От первой идеи до готового проекта</p>
+    </div>
+
+    <div class="cards">
+
+      <div class="card futuristic-card">
+        <div class="card-icon">💡</div>
+        <h3>01. Идея</h3>
+        <p>Обсуждаем задачу, цели и пожелания будущего сайта.</p>
+      </div>
+
+      <div class="card futuristic-card">
+        <div class="card-icon">⚡</div>
+        <h3>02. Разработка</h3>
+        <p>Создаём дизайн, структуру и функциональность сайта.</p>
+      </div>
+
+      <div class="card futuristic-card">
+        <div class="card-icon">🚀</div>
+        <h3>03. Результат</h3>
+        <p>Проверяем проект и готовим его к публикации.</p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+
+    <div class="section-title">
+      <span class="tag">FAQ / QUESTIONS</span>
+      <h2>Частые <span class="blue">вопросы</span></h2>
+      <p>Ответы на вопросы о создании сайтов</p>
+    </div>
+
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Сколько стоит создание сайта?
+          <span>+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Стоимость зависит от типа сайта и его функциональности. Предварительные цены можно посмотреть в форме заказа.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Сколько времени занимает разработка?
+          <span>+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Срок зависит от сложности проекта, количества страниц и необходимых функций. Точные сроки обсуждаются индивидуально.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Можно ли изменить дизайн?
+          <span>+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Да! Можно обсудить цвета, оформление, расположение блоков и другие детали будущего сайта.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Как заказать сайт?
+          <span>+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Заполните форму заказа в разделе «Контакты» и опишите свою идею. Мы сможем обсудить детали проекта.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-title">
+    <span class="tag">LET'S WORK TOGETHER</span>
+    <h2>Начнём <span class="blue">ваш проект</span></h2>
+    <p>Расскажите о своей идее — мы поможем воплотить её в жизнь.</p>
+  </div>
+
+  <form action="https://formsubmit.co/dr1346472462@gmail.com" method="POST">
+
+<input type="hidden" name="_next" value="https://deniss-tec.github.io/mini-studio/success.html">
+
+<input type="hidden" name="_subject" value="Новый заказ — Mini Studio">
+
+<input type="hidden" name="_captcha" value="false">
+
+    <input
+      type="text"
+      name="Имя"
+      placeholder="Ваше имя"
+      required
+    >
+
+    <input
+      type="email"
+      name="Email"
+      placeholder="Ваша почта"
+      required
+    >
+
+<select name="Тип сайта" id="siteType" onchange="updatePrice()" required>
+  <option value="">Выберите услугу</option>
+  <option value="Лендинг">Лендинг</option>
+  <option value="Интернет-магазин">Интернет-магазин</option>
+  <option value="Сайт для бизнеса">Сайт для бизнеса</option>
+  <option value="Другое">Другое</option>
+</select>
+
+<div class="price-preview">
+  <span>Предварительная стоимость</span>
+  <strong id="priceDisplay">Выберите услугу</strong>
+</div>
+
+<input type="hidden" name="Предварительная стоимость" id="finalPrice">
+
+<select name="Срок выполнения" required>
+  <option value="">Когда нужен сайт?</option>
+  <option>Как можно скорее</option>
+  <option>В течение недели</option>
+  <option>В течение месяца</option>
+  <option>Срок не важен</option>
+</select>
+
+    <textarea
+      name="Описание заказа"
+      placeholder="Опишите, какой сайт вам нужен..."
+      required
+    ></textarea>
+
+    <button type="submit">Отправить заявку</button>
+  </form>
+</section>
+
+</main>
+
+<footer>
+  <p>© <span id="year"></span> Mini Studio. Все права защищены.</p>
+  <p>Создано с помощью HTML, CSS и JavaScript.</p>
+</footer>
+
+<div class="modal" id="modal" onclick="closeModalOutside(event)">
+  <div class="modal-content">
+    <button class="close" onclick="closeModal()">×</button>
+    <h2 id="modal-title">Проект</h2>
+    <p>
+      Это демонстрационный проект Mini Studio.
+      Отдельную страницу проекта мы добавим позже.
+    </p>
+    <button class="btn" onclick="closeModal()">Понятно</button>
+  </div>
+</div>
+
+<script>
+function toggleMenu() {
+  document.getElementById("nav").classList.toggle("open");
+}
+
+function closeMenu() {
+  document.getElementById("nav").classList.remove("open");
+}
+
+function toggleFaq(button) {
+  const item = button.parentElement;
+  const answer = item.querySelector(".faq-answer");
+  const isActive = item.classList.contains("active");
+
+  document.querySelectorAll(".faq-item").forEach(faq => {
+    faq.classList.remove("active");
+    faq.querySelector(".faq-answer").style.maxHeight = null;
+  });
+
+  if (!isActive) {
+    item.classList.add("active");
+    answer.style.maxHeight = answer.scrollHeight + "px";
+  }
+}
+
+function showProject(name) {
+  document.getElementById("modal-title").textContent = name;
+  document.getElementById("modal").classList.add("active");
+}
+
+function closeModal() {
+  document.getElementById("modal").classList.remove("active");
+}
+
+function closeModalOutside(event) {
+  if (event.target.id === "modal") {
+    closeModal();
+  }
+}
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+const revealElements = document.querySelectorAll(
+  ".section-title, .card, .about-box, .contact-box, #contact form"
+);
+
+revealElements.forEach(element => {
+  element.classList.add("reveal");
+});
+
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, {
+  threshold: 0.12
+});
+
+revealElements.forEach(element => {
+  revealObserver.observe(element);
+});
+
+function updatePrice() {
+  const siteType = document.getElementById("siteType").value;
+  const priceDisplay = document.getElementById("priceDisplay");
+  const finalPrice = document.getElementById("finalPrice");
+
+  const prices = {
+    "Лендинг": 25,
+    "Интернет-магазин": 90,
+    "Сайт для бизнеса": 50,
+    "Другое": 0
+  };
+
+  if (siteType === "Другое") {
+    priceDisplay.textContent = "По договорённости";
+    finalPrice.value = "По договорённости";
+  } else if (siteType && prices[siteType] !== undefined) {
+    priceDisplay.textContent = prices[siteType] + " €";
+    finalPrice.value = prices[siteType] + " €";
+  } else {
+    priceDisplay.textContent = "Выберите услугу";
+    finalPrice.value = "";
+  }
+}
+
+</script>
+
+</body>
+</html>
+
